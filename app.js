@@ -39,7 +39,18 @@ function render(){
 function visual(l){
  const v=l.visual;
  if(v==="types")return '<h3>VALUES AND THEIR TYPES</h3><div class="visual-grid"><div class="memory"><b>15</b><span>Integer</span></div><div class="memory"><b>2.50</b><span>Real / float</span></div><div class="memory"><b>"Alex"</b><span>String</span></div><div class="memory"><b>True</b><span>Boolean</span></div></div>';
- if(v==="memory")return '<h3>MEMORY SIMULATOR</h3><div class="memory"><span>score</span><b id="memoryValue">20</b><span>Integer value</span></div><div class="visual-row"><button class="outline" id="memoryNext">Add 5</button><button class="textbtn" id="memoryReset">Reset</button></div>';
+ if(v==="memory")return `<h3>VARIABLE STORAGE SIMULATOR</h3>
+ <figure class="storage-scene">
+   <div class="storage-box-art" role="group" aria-label="A labelled storage box representing the variable score">
+     <div class="storage-back" aria-hidden="true"></div>
+     <div class="storage-value-card" id="memoryCard"><span>VALUE</span><b id="memoryValue">20</b><small>integer</small></div>
+     <div class="storage-flap storage-flap-left" aria-hidden="true"></div><div class="storage-flap storage-flap-right" aria-hidden="true"></div>
+     <div class="storage-front"><span class="storage-name">score</span><small>VARIABLE NAME</small></div>
+   </div>
+   <figcaption>The name is the label on the box. The value is what is stored inside.</figcaption>
+ </figure>
+ <div class="storage-update"><code id="memoryFormula">score = 20</code><p id="memoryChange" aria-live="polite">20 is stored in the box named score.</p></div>
+ <div class="visual-row"><button class="outline" id="memoryNext">Add 5</button><button class="textbtn" id="memoryReset">Reset</button></div>`;
  if(v==="ipo")return '<h3>INPUT → PROCESS → OUTPUT</h3><div class="visual-row"><div class="chip"><b>Input</b><br>"15"</div><span>→</span><div class="chip"><b>Process</b><br>15 + 10</div><span>→</span><div class="chip active"><b>Output</b><br>25</div></div><span class="muted">int() converts "15" to 15.</span>';
  if(v==="operators")return '<h3>OCR REFERENCE LANGUAGE → PYTHON</h3><div class="visual-grid"><div class="memory"><b>MOD → %</b><span>Remainder</span></div><div class="memory"><b>DIV → //</b><span>Quotient</span></div><div class="memory"><b>^ → **</b><span>Power</span></div><div class="memory"><b>AND → and</b><span>Boolean</span></div></div>';
  if(v==="selection")return '<h3>DECISION SIMULATOR</h3><div class="memory"><span>age</span><b id="ageValue">15</b></div><label for="ageRange" class="muted">Change the age: <input type="range" id="ageRange" min="10" max="22" value="15"></label><div class="memory"><span>age &gt;= 16 ?</span><b id="decision">False</b></div><div class="visual-row"><div id="yesPath" class="chip">True: Yes</div><div id="noPath" class="chip active">False: No</div></div>';
@@ -48,7 +59,12 @@ function visual(l){
 function concept(l){
  show(header()+`<section class="panel"><div class="eyebrow" style="color:${l.color}">LEARN THE CONCEPT</div><h2>${esc(l.concept)}</h2><p>${esc(l.intro)}</p><div class="lesson-grid"><div><div class="code-title">PYTHON EXAMPLE</div><pre class="code">${esc(l.example)}</pre></div><div class="visual">${visual(l)}</div></div><div class="note"><b>Exam tip:</b> ${esc(l.note)}</div><div class="actions"><button id="conceptStart" class="primary">Start missions</button>${getLevel(current).complete?'<button id="finishAgain" class="outline">View completion</button>':""}</div></section>`);
  bindHeader();$("conceptStart").onclick=goNext;if($("finishAgain"))$("finishAgain").onclick=()=>{step=l.tasks.length;render()};
- if($("memoryNext")){let count=20;$("memoryNext").onclick=()=>{$("memoryValue").textContent=count+=5};$("memoryReset").onclick=()=>{$("memoryValue").textContent=count=20}}
+ if($("memoryNext")){
+   let count=20;
+   const drawValue=(next,previous)=>{count=next;$("memoryValue").textContent=count;const card=$("memoryCard");card.classList.remove("storage-updated");void card.offsetWidth;card.classList.add("storage-updated");$("memoryFormula").textContent=previous===null?"score = 20":"score = score + 5";$("memoryChange").textContent=previous===null?"20 is stored in the box named score.":previous+" + 5 = "+count+". The new value "+count+" replaces "+previous+" in the same box.";};
+   $("memoryNext").onclick=()=>{const previous=count;drawValue(previous+5,previous)};
+   $("memoryReset").onclick=()=>drawValue(20,null);
+ }
  if($("ageRange")){$("ageRange").oninput=e=>{const a=+e.target.value;$("ageValue").textContent=a;$("decision").textContent=a>=16?"True":"False";$("yesPath").classList.toggle("active",a>=16);$("noPath").classList.toggle("active",a<16)}}
  if($("loopNext")){let n=0,max=l.visual==="for"?5:3;const change=()=>{$("loopValue").textContent=n===0?"–":Math.min(n,max+(l.visual==="while"?1:0));$("loopOut").textContent=n?Array.from({length:Math.min(n,max)},(_,i)=>i+1).join(", "):"—";[...$("loopChips").children].forEach((c,i)=>c.classList.toggle("active",i===n-1));$("loopNext").disabled=n>max;$("loopNext").textContent=n>max?"Loop finished":"Next step"};$("loopNext").onclick=()=>{n++;change()};$("loopReset").onclick=()=>{n=0;change()}}
 }
