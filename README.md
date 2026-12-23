@@ -1,4 +1,4 @@
-# Miss Uddin’s Code Academy — GCSE Python
+# Miss Uddin Academy — GCSE Python
 A static, game-inspired learning resource for Year 10 students preparing for OCR J277 Paper 2. This is an independent teaching resource, not an OCR product or a past-paper repository.
 
 ## Deploy to GitHub Pages (free for a public repository)
@@ -12,7 +12,7 @@ Alternative using GitHub CLI or GitHub Desktop: create a public repo first and a
 ```sh
 git init -b main
 git add .
-git commit -m "Launch Miss Uddin’s Code Academy"
+git commit -m "Launch Miss Uddin Academy"
 git remote add origin https://github.com/YOUR-USERNAME/miss-uddin.git
 git push -u origin main
 ```
