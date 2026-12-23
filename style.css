@@ -9,3 +9,15 @@
 .brand .academy{font-size:13px;font-weight:750;letter-spacing:1.7px;color:var(--mint);text-transform:uppercase}
 @media(max-width:620px){.brand .wordmark{font-size:17px;letter-spacing:-.5px}.brand .academy{font-size:11px;letter-spacing:1.4px}.brand .logo{font-size:15px}.brand{gap:7px}}
 @media(max-width:370px){.brand .wordmark{font-size:15px}.brand .academy{font-size:10px;letter-spacing:1px}.brand .logo{font-size:14px}}
+
+/* Labelled exam-response table */
+.exam-table{width:100%;margin:20px 0 10px;border-collapse:collapse;table-layout:fixed;font-size:.95rem}
+.exam-table thead th{color:var(--muted);font-size:.85rem;text-align:left;padding:10px 12px;background:#20293e}
+.exam-table thead th:first-child{width:54%;border-radius:9px 0 0 0}
+.exam-table thead th:last-child{border-radius:0 9px 0 0}
+.exam-table tbody th{color:var(--ink);font-weight:650;text-align:left;overflow-wrap:anywhere}
+.exam-table tbody th,.exam-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.exam-example{display:block;font-size:.82rem;color:var(--muted);font-weight:400;margin-top:3px}
+.exam-table input{width:100%;min-width:0;background:#0b1020;color:var(--ink);border:1px solid #526079;border-radius:8px;padding:11px 10px;font-size:1rem}
+.exam-table input:read-only{opacity:.78}
+@media(max-width:620px){.exam-table thead th,.exam-table tbody th,.exam-table td{padding:10px 6px}.exam-table thead th{font-size:.78rem}.exam-table input{padding:9px 7px}.exam-table tbody th{font-size:.9rem}}
