@@ -62,3 +62,26 @@ button:disabled{opacity:.62}.opt:disabled{opacity:1}.level-card:disabled{opacity
 /* Miss Uddin Academy mascot */
 .brand img.logo{display:block;object-fit:contain;flex-shrink:0;padding:0;border-radius:12px;background:var(--hot-pink)}
 @media(max-width:620px){.brand img.logo{border-radius:9px}}
+
+/* Standalone OCR past-paper practice, unlocked after all seven levels. */
+.ocr-nav{border-top:1px solid var(--line);margin-top:6px;border-radius:10px}
+.ocr-nav-icon{font-size:.76rem;letter-spacing:.03em}
+.ocr-home-card{margin-top:18px;display:flex;align-items:center;gap:18px;justify-content:space-between;background:linear-gradient(130deg,#fff0f7,#fff);border-color:#f4c9df}
+.ocr-home-copy{flex:1;min-width:0}.ocr-home-copy p{margin-bottom:0}
+.ocr-summary-top{display:flex;gap:20px;align-items:center;justify-content:space-between}
+.ocr-tally{padding:10px 16px;min-width:150px;text-align:center;border-radius:12px;background:#fce0ee;color:#b90065}
+.ocr-tally b{display:block;font-size:1.55rem;font-weight:800}.ocr-tally span{font-size:.78rem;color:var(--muted)}
+.ocr-progress{display:block;width:100%;height:9px;margin:20px 0 8px;appearance:none;border:0;border-radius:18px;overflow:hidden;background:#f4d5e5;accent-color:var(--hot-pink)}
+.ocr-progress::-webkit-progress-bar{background:#f4d5e5}.ocr-progress::-webkit-progress-value{background:var(--hot-pink)}.ocr-progress::-moz-progress-bar{background:var(--hot-pink)}
+.ocr-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ocr-question-card{--c:#b90065;min-height:92px}.ocr-question-card .nav-icon{font-size:.95rem}.ocr-question-status{color:#b90065;font-weight:750;font-size:.88rem;white-space:nowrap}
+.ocr-source{margin-top:20px}.ocr-source a{text-decoration:underline}
+.ocr-question-title{margin-top:16px}
+.ocr-paper-link{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:12px;background:#fff0f7;padding:16px;margin:14px 0 20px}
+.ocr-paper-link b{display:block;margin-bottom:4px}.ocr-paper-link p{font-size:.9rem}
+.ocr-link-button{text-decoration:none;text-align:center;flex-shrink:0}
+.ocr-mark-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;font-weight:650}
+.ocr-mark-entry select{font:inherit;padding:10px 12px;min-width:145px;border:1px solid #bd749c;border-radius:8px;background:var(--bg);color:var(--ink)}
+.ocr-mark-entry select:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+@media(max-width:900px){.ocr-question-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.ocr-nav{margin-top:0;border-top:0}.ocr-home-card,.ocr-summary-top,.ocr-paper-link{flex-direction:column;align-items:stretch}.ocr-link-button{width:100%}.ocr-tally{min-width:0}.ocr-question-card{min-height:83px}}
