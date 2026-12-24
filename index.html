@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Learn GCSE Python through visual explanations, missions and exam practice."><title>Miss Uddin Academy | GCSE Python</title><link rel="stylesheet" href="style.css">
+<script>
+// Keep the academy's address clean when opened from a shared ChatGPT link.
+(() => {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get("utm_source")?.toLowerCase() !== "chatgpt.com") return;
+  url.searchParams.delete("utm_source");
+  window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+})();
+</script>
 <script defer src="content.js?v=cb7efd5"></script><script defer src="app.js"></script></head>
 <body><header class="topbar"><button class="brand" id="homeBtn" aria-label="Miss Uddin Academy home"><span class="logo" aria-hidden="true">MU</span><span class="wordmark"><span>Miss Uddin</span><span class="academy">Academy</span></span></button><div class="top-links"><span class="curriculum">GCSE COMPUTER SCIENCE <span>·</span> OCR J277</span><button id="progressBtn" class="ghost">My progress</button><div class="xp" aria-label="Experience points"><span class="bolt">ϟ</span> <strong id="xp">0 XP</strong></div></div></header>
 <div class="shell"><aside id="sidebar"><div class="sideheading"><span>YOUR LEARNING PATH</span><span id="levelCount">0/7</span></div><div class="progressline"><div id="levelBar"></div></div><nav id="levelNav" aria-label="Levels"></nav><div class="sidefoot"><b>Build your coding skills.</b><p>Learn the concept. Practise Python. Write it on paper.</p><small>Independent resource • not affiliated with OCR</small></div></aside><main id="main" tabindex="-1"></main></div>
