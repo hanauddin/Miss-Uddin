@@ -58,3 +58,7 @@
 button:disabled{opacity:.62}.opt:disabled{opacity:1}.level-card:disabled{opacity:.78}
 .storage-front{background:linear-gradient(155deg,#c61b73,#b90065)}
 .storage-front small{text-shadow:0 1px 2px #82144966}
+
+/* Miss Uddin Academy mascot */
+.brand img.logo{display:block;object-fit:contain;flex-shrink:0;padding:0;border-radius:12px;background:var(--hot-pink)}
+@media(max-width:620px){.brand img.logo{border-radius:9px}}
