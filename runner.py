@@ -53,10 +53,12 @@ def execute(payload):
             expected = test["out"].strip()
             state_ok = all(type(env.get(key)) is type(value) and env.get(key) == value for key,value in test.get("vars", {}).items())
             used_ok = test.get("used", len(inputs)) == used
-            passed = actual == expected and state_ok and used_ok
+            # Printed text is case-insensitive unless the exercise explicitly requires case.
+            output_ok = actual == expected if test.get("caseSensitive", False) else actual.casefold() == expected.casefold()
+            passed = output_ok and state_ok and used_ok
             reason = ("Check the value stored in the required variable." if not state_ok else
                       "Check how many times you ask for input." if not used_ok else
-                      "Check the output." if actual != expected else "")
+                      "Check the output." if not output_ok else "")
             results.append({"passed":passed, "actual":actual, "expected":expected, "inputs":inputs, "reason":reason})
         except BaseException as e:
             results.append({"passed":False, "actual":output.getvalue().strip(), "expected":test["out"], "inputs":inputs,

@@ -4,7 +4,7 @@ async function setup(){
   if(runtime) return runtime;
   importScripts("vendor/pyodide/pyodide.js");
   runtime=await loadPyodide({indexURL:new URL("vendor/pyodide/",self.location.href).href});
-  const response=await fetch("runner.py");
+  const response=await fetch("runner.py?v=case-insensitive-1");
   if(!response.ok) throw Error("Could not load the Python practice harness.");
   await runtime.runPythonAsync(await response.text());
   return runtime;
